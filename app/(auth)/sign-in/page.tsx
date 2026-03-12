@@ -43,7 +43,7 @@ const SignIn = () => {
         <InputField
           name="email"
           label="Email"
-          placeholder="contact@jsmastery.com"
+          placeholder="nk10nikhil@mystocktracker.app"
           register={register}
           error={errors.email}
           validation={{

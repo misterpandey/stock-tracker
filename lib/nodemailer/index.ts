@@ -23,10 +23,10 @@ export const sendWelcomeEmail = async ({
   );
 
   const mailOptions = {
-    from: `"Signalist" <signalist@jsmastery.pro>`,
+    from: `"MyStockTracker" <nk10nikhil@mystocktracker.app>`,
     to: email,
-    subject: `Welcome to Signalist - your stock market toolkit is ready!`,
-    text: "Thanks for joining Signalist",
+    subject: `Welcome to MyStockTracker - your stock market toolkit is ready!`,
+    text: "Thanks for joining MyStockTracker",
     html: htmlTemplate,
   };
 
@@ -48,10 +48,10 @@ export const sendNewsSummaryEmail = async ({
   ).replace("{{newsContent}}", newsContent);
 
   const mailOptions = {
-    from: `"Signalist News" <signalist@jsmastery.pro>`,
+    from: `"MyStockTracker News" <nk10nikhil@mystocktracker.app>`,
     to: email,
     subject: `📈 Market News Summary Today - ${date}`,
-    text: `Today's market news summary from Signalist`,
+    text: `Today's market news summary from MyStockTracker`,
     html: htmlTemplate,
   };
 
