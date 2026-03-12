@@ -1,7 +1,7 @@
 export const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/watchlist", label: "Watchlist" },
   { href: "/search", label: "Search" },
-  // { href: '/watchlist', label: 'Watchlist' },
 ];
 
 // Sign-up form select options
@@ -118,7 +118,8 @@ export const TOP_STORIES_WIDGET_CONFIG = {
   displayMode: "regular",
   feedMode: "market",
   colorTheme: "dark",
-  isTransparent: true,
+  isTransparent: false,
+  backgroundColor: "#141414",
   locale: "en",
   market: "stock",
   width: "100%",

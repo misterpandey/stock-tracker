@@ -23,14 +23,14 @@ const LandingPage = async () => {
             MyStockTracker
           </Link>
 
-          <nav className="flex items-center gap-3">
+          <nav className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/sign-in"
-              className="rounded-md border border-gray-600 px-4 py-2 text-sm font-medium text-gray-200 transition hover:border-yellow-500 hover:text-yellow-500"
+              className="rounded-md border border-gray-600 px-3 py-2 text-sm font-medium text-gray-200 transition hover:border-yellow-500 hover:text-yellow-500 sm:px-4"
             >
               Login
             </Link>
-            <Link href="/sign-up" className="yellow-btn px-4 py-2 text-sm">
+            <Link href="/sign-up" className="yellow-btn px-3 py-2 text-sm sm:px-4">
               Register
             </Link>
           </nav>
@@ -43,7 +43,7 @@ const LandingPage = async () => {
             <p className="inline-flex rounded-full border border-yellow-500/40 bg-yellow-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-yellow-400">
               Your personal investing copilot
             </p>
-            <h1 className="text-4xl font-semibold leading-tight text-gray-100 lg:text-6xl">
+            <h1 className="text-3xl font-semibold leading-tight text-gray-100 sm:text-4xl lg:text-6xl">
               Track smarter.
               <br />
               Invest with confidence.

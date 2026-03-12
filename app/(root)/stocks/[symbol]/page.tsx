@@ -10,6 +10,8 @@ import {
 } from "@/lib/constants";
 import { isSymbolInMyWatchlist } from "@/lib/actions/watchlist.actions";
 
+export const dynamic = "force-dynamic";
+
 export default async function StockDetails({ params }: StockDetailsPageProps) {
   const { symbol } = await params;
   const normalizedSymbol = symbol.toUpperCase();

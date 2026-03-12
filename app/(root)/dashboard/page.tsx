@@ -9,6 +9,14 @@ import {
 import { getChangeColorClass, getFormattedTodayDate } from "@/lib/utils";
 import SearchCommand from "@/components/SearchCommand";
 import WatchlistButton from "@/components/WatchlistButton";
+import TradingViewWidget from "@/components/TradingViewWidget";
+import {
+  MARKET_DATA_WIDGET_CONFIG,
+  TOP_STORIES_WIDGET_CONFIG,
+  CANDLE_CHART_WIDGET_CONFIG,
+} from "@/lib/constants";
+
+export const dynamic = "force-dynamic";
 
 const DashboardPage = async () => {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -22,6 +30,8 @@ const DashboardPage = async () => {
 
   const watchlistSymbols = watchlistItems.map((item) => item.symbol);
   const personalizedNews = await getNews(watchlistSymbols.length ? watchlistSymbols : undefined);
+  const primarySymbol = watchlistSymbols[0] || "AAPL";
+  const scriptUrl = "https://s3.tradingview.com/external-embedding/embed-widget-";
 
   const gainers = watchlist.filter((item) => (item.changePercent || 0) > 0).length;
   const avgChange =
@@ -29,6 +39,13 @@ const DashboardPage = async () => {
       ? watchlist.reduce((sum, item) => sum + (item.changePercent || 0), 0) /
         watchlist.length
       : 0;
+
+  const signalCandidates = watchlist
+    .filter((item) => typeof item.changePercent === "number")
+    .sort(
+      (a, b) => Math.abs(b.changePercent || 0) - Math.abs(a.changePercent || 0),
+    )
+    .slice(0, 3);
 
   return (
     <div className="space-y-8">
@@ -159,6 +176,68 @@ const DashboardPage = async () => {
             ))}
           </div>
         </aside>
+      </section>
+
+      <section className="grid gap-6 xl:grid-cols-3">
+        <div className="xl:col-span-2 rounded-2xl border border-gray-700 bg-gray-800 p-3">
+          <TradingViewWidget
+            title={`Performance Chart (${primarySymbol})`}
+            scriptUrl={`${scriptUrl}advanced-chart.js`}
+            config={CANDLE_CHART_WIDGET_CONFIG(primarySymbol)}
+            className="custom-chart"
+            height={460}
+          />
+        </div>
+
+        <aside className="space-y-4 rounded-2xl border border-gray-700 bg-gray-800 p-5">
+          <h2 className="text-xl font-semibold text-gray-100">Signal center</h2>
+          {signalCandidates.length === 0 ? (
+            <p className="text-sm text-gray-500">Add more stocks to generate movement signals.</p>
+          ) : (
+            signalCandidates.map((item) => {
+              const move = item.changePercent || 0;
+              const isUp = move >= 0;
+              return (
+                <article
+                  key={item.symbol}
+                  className="rounded-xl border border-gray-700 bg-gray-900/40 p-3"
+                >
+                  <div className="flex items-center justify-between">
+                    <p className="font-semibold text-gray-100">{item.symbol}</p>
+                    <p className={isUp ? "text-green-500" : "text-red-500"}>
+                      {isUp ? "+" : ""}
+                      {move.toFixed(2)}%
+                    </p>
+                  </div>
+                  <p className="mt-2 text-xs text-gray-500">
+                    {Math.abs(move) >= 3
+                      ? "High volatility detected. Consider setting a price alert."
+                      : "Normal movement. Keep tracking intraday momentum."}
+                  </p>
+                </article>
+              );
+            })
+          )}
+        </aside>
+      </section>
+
+      <section className="grid gap-6 xl:grid-cols-2">
+        <div className="rounded-2xl border border-gray-700 bg-gray-800 p-3">
+          <TradingViewWidget
+            title="Market Quotes"
+            scriptUrl={`${scriptUrl}market-quotes.js`}
+            config={MARKET_DATA_WIDGET_CONFIG}
+            height={420}
+          />
+        </div>
+        <div className="rounded-2xl border border-gray-700 bg-gray-800 p-3">
+          <TradingViewWidget
+            title="Top Stories"
+            scriptUrl={`${scriptUrl}timeline.js`}
+            config={TOP_STORIES_WIDGET_CONFIG}
+            height={420}
+          />
+        </div>
       </section>
 
       <section className="rounded-2xl border border-gray-700 bg-gray-800 p-5">

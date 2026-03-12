@@ -41,6 +41,16 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --color-gray-50: var(--app-gray-50);
+  --color-gray-100: var(--app-gray-100);
+  --color-gray-200: var(--app-gray-200);
+  --color-gray-300: var(--app-gray-300);
+  --color-gray-400: var(--app-gray-400);
+  --color-gray-500: var(--app-gray-500);
+  --color-gray-600: var(--app-gray-600);
+  --color-gray-700: var(--app-gray-700);
+  --color-gray-800: var(--app-gray-800);
+  --color-gray-900: var(--app-gray-900);
 }
 
 :root {
@@ -110,18 +120,52 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+
+  --app-gray-900: #050505;
+  --app-gray-800: #141414;
+  --app-gray-700: #212328;
+  --app-gray-600: #30333a;
+  --app-gray-500: #9095a1;
+  --app-gray-400: #ccdadc;
+  --app-gray-300: #dbe4e8;
+  --app-gray-200: #e8eef0;
+  --app-gray-100: #f4f8fa;
+  --app-gray-50: #ffffff;
+}
+
+.light {
+  --background: #f6f7fb;
+  --foreground: #101828;
+  --card: #ffffff;
+  --card-foreground: #101828;
+  --popover: #ffffff;
+  --popover-foreground: #101828;
+  --primary: #1d2939;
+  --primary-foreground: #ffffff;
+  --secondary: #eaecf0;
+  --secondary-foreground: #1d2939;
+  --muted: #f2f4f7;
+  --muted-foreground: #667085;
+  --accent: #eef2ff;
+  --accent-foreground: #1d2939;
+  --border: #d0d5dd;
+  --input: #d0d5dd;
+  --ring: #98a2b3;
+
+  --app-gray-900: #f6f7fb;
+  --app-gray-800: #ffffff;
+  --app-gray-700: #f2f4f7;
+  --app-gray-600: #e4e7ec;
+  --app-gray-500: #98a2b3;
+  --app-gray-400: #667085;
+  --app-gray-300: #475467;
+  --app-gray-200: #344054;
+  --app-gray-100: #1d2939;
+  --app-gray-50: #101828;
 }
 
 /* === CUSTOM COLOR THEME === */
 @theme {
-  /* Extended Gray Scale */
-  --color-gray-900: #050505;
-  --color-gray-800: #141414;
-  --color-gray-700: #212328;
-  --color-gray-600: #30333a;
-  --color-gray-500: #9095a1;
-  --color-gray-400: #ccdadc;
-
   /* Vibrant Colors */
   --color-blue-600: #5862ff;
   --color-yellow-400: #fdd458;
@@ -188,10 +232,10 @@
     @apply text-sm font-medium text-gray-400;
   }
   .form-input {
-    @apply h-12 px-3 py-3 text-white text-base placeholder:text-gray-500 border-gray-600 bg-gray-800 rounded-lg focus:!border-yellow-500 focus:ring-0;
+    @apply h-12 px-3 py-3 text-gray-200 text-base placeholder:text-gray-500 border-gray-600 bg-gray-800 rounded-lg focus:!border-yellow-500 focus:ring-0;
   }
   .select-trigger {
-    @apply w-full !h-12 px-3 py-3 text-base border-gray-600 bg-gray-800 text-white rounded-lg focus:!border-yellow-500 focus:ring-0;
+    @apply w-full !h-12 px-3 py-3 text-base border-gray-600 bg-gray-800 text-gray-200 rounded-lg focus:!border-yellow-500 focus:ring-0;
   }
   .country-select-trigger {
     @apply h-12 px-3 py-3 text-base w-full justify-between font-normal border-gray-600 bg-gray-800 text-gray-400 rounded-lg focus:!border-yellow-500 focus:ring-0;
@@ -203,7 +247,7 @@
     @apply text-gray-500 py-6 text-center !bg-gray-800;
   }
   .country-select-item {
-    @apply text-white cursor-pointer px-3 py-2 rounded-sm bg-gray-800 hover:!bg-gray-600;
+    @apply text-gray-200 cursor-pointer px-3 py-2 rounded-sm bg-gray-800 hover:!bg-gray-600;
   }
   .footer-link {
     @apply text-gray-400 font-medium hover:text-yellow-400 hover:underline transition-colors;
@@ -453,6 +497,32 @@
   border: 1px solid #30333a;
   border-radius: 8px !important;
   overflow: hidden !important;
+}
+
+.light .tradingview-widget-container,
+.light .tv-embed-widget-wrapper__body,
+.light .tradingview-widget-container__widget,
+.light .widget-stock-heatmap-container .screenerMapWrapper-BBVfGP0b,
+.light .canvasContainer-tyaAU8aH,
+.light .tv-embed-widget-wrapper .tv-embed-widget-wrapper__body,
+.light .tradingview-widget-container iframe {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+.light .custom-chart.tradingview-widget-container iframe {
+  border-color: #d0d5dd;
+}
+
+.light .search-dialog,
+.light .search-field,
+.light .search-list,
+.light .search-input,
+.light .alert-dialog,
+.light .alert-list,
+.light .news-item,
+.light .watchlist-table {
+  box-shadow: 0 10px 24px rgba(16, 24, 40, 0.06);
 }
 
 /* Custom scrollbar that shows on hover */
