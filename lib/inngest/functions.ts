@@ -9,6 +9,10 @@ import { getWatchlistSymbolsByEmail } from "@/lib/actions/watchlist.actions";
 import { getNews } from "@/lib/actions/finnhub.actions";
 import { getFormattedTodayDate } from "@/lib/utils";
 
+type UserForNewsEmail = Awaited<
+  ReturnType<typeof getAllUsersForNewsEmail>
+>[number];
+
 export const sendSignUpEmail = inngest.createFunction(
   { id: "sign-up-email" },
   { event: "app/user.created" },
