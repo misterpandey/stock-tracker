@@ -1,5 +1,7 @@
 "use client";
 import React, { useMemo, useState } from "react";
+import { toast } from "sonner";
+import { addToWatchlist, removeFromWatchlist } from "@/lib/actions/watchlist.actions";
 
 // Minimal WatchlistButton implementation to satisfy page requirements.
 // This component focuses on UI contract only. It toggles local state and
@@ -14,16 +16,43 @@ const WatchlistButton = ({
   onWatchlistChange,
 }: WatchlistButtonProps) => {
   const [added, setAdded] = useState<boolean>(!!isInWatchlist);
+  const [pending, setPending] = useState(false);
 
   const label = useMemo(() => {
     if (type === "icon") return added ? "" : "";
     return added ? "Remove from Watchlist" : "Add to Watchlist";
   }, [added, type]);
 
-  const handleClick = () => {
+  const handleClick = async () => {
+    if (pending) return;
+
     const next = !added;
     setAdded(next);
-    onWatchlistChange?.(symbol, next);
+    setPending(true);
+
+    try {
+      const result = next
+        ? await addToWatchlist({ symbol, company })
+        : await removeFromWatchlist(symbol);
+
+      if (!result.success) {
+        setAdded(!next);
+        toast.error(result.error || "Unable to update watchlist");
+        return;
+      }
+
+      onWatchlistChange?.(symbol, next);
+      toast.success(
+        next
+          ? `${symbol.toUpperCase()} added to your watchlist`
+          : `${symbol.toUpperCase()} removed from your watchlist`,
+      );
+    } catch {
+      setAdded(!next);
+      toast.error("Unable to update watchlist right now");
+    } finally {
+      setPending(false);
+    }
   };
 
   if (type === "icon") {
@@ -41,6 +70,7 @@ const WatchlistButton = ({
         }
         className={`watchlist-icon-btn ${added ? "watchlist-icon-added" : ""}`}
         onClick={handleClick}
+        disabled={pending}
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -64,6 +94,7 @@ const WatchlistButton = ({
     <button
       className={`watchlist-btn ${added ? "watchlist-remove" : ""}`}
       onClick={handleClick}
+      disabled={pending}
     >
       {showTrashIcon && added ? (
         <svg

@@ -14,7 +14,7 @@ const createAuth = (db: NonNullable<Awaited<ReturnType<typeof connectToDatabase>
       requireEmailVerification: false,
       minPasswordLength: 8,
       maxPasswordLength: 128,
-      autoSignIn: true,
+      autoSignIn: false,
     },
     plugins: [nextCookies()],
   });

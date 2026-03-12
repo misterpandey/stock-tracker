@@ -10,7 +10,7 @@ const Header = async ({ user }: { user: User }) => {
   return (
     <header className="sticky top-0 header">
       <div className="container header-wrapper">
-        <Link href="/">
+        <Link href="/dashboard">
           <Image
             src="/assets/icons/logo.svg"
             alt="MyStockTracker logo"

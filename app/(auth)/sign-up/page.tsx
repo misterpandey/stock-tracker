@@ -38,7 +38,12 @@ const SignUp = () => {
   const onSubmit = async (data: SignUpFormData) => {
     try {
       const result = await signUpWithEmail(data);
-      if (result.success) router.push("/");
+      if (result.success) {
+        toast.success("Account created", {
+          description: "Please sign in to access your dashboard.",
+        });
+        router.push("/sign-in");
+      }
     } catch (e) {
       console.error(e);
       toast.error("Sign up failed", {
